@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<button class="btn" data-copy="https://www.youtube.com/watch?v=Sl1HCJnYejU">Copy Link</button>
+</div>
+</div>
+</article>
+
+
+<!-- Day 5 (starts at 178s) -->
+<article class="card" data-title="day 5 advanced topics ruforum">
+<div class="thumb" aria-hidden="true">
+<iframe src="https://www.youtube.com/embed/hdRlBND_z4c?start=178" title="Day 5 – RUFORUM R Training (starts at 178s)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+<div class="body">
+<div class="kicker">Day 5</div>
+<h3>Wrap‑Up & Advanced Topics</h3>
+<p class="desc">Selected advanced topics and recap. Starts at the timestamp provided in your link.</p>
+<div class="actions">
+<a class="btn primary" href="https://www.youtube.com/watch?v=hdRlBND_z4c&t=178s" target="_blank" rel="noopener">Watch on YouTube</a>
+<button class="btn" data-copy="https://www.youtube.com/watch?v=hdRlBND_z4c&t=178s">Copy Link</button>
+</div>
+</div>
+</article>
+
+
+</main>
+
+
+<footer>
+<p>Made for <strong>Simon Vudiya</strong>. Tip: use the search to quickly find a session, or toggle light/dark for better readability.</p>
+</footer>
+</div>
+
+
+<script>
+// Light/Dark theme toggle
+const app = document.getElementById('app');
+const themeBtn = document.getElementById('themeBtn');
+const storedTheme = localStorage.getItem('theme');
+if (storedTheme) app.setAttribute('data-theme', storedTheme);
+themeBtn.textContent = app.getAttribute('data-theme') === 'light' ? 'Light ▾' : 'Dark ▾';
+
+
+themeBtn.addEventListener('click', () => {
+const current = app.getAttribute('data-theme');
+const next = current === 'light' ? 'dark' : 'light';
+app.setAttribute('data-theme', next);
+localStorage.setItem('theme', next);
+themeBtn.textContent = next === 'light' ? 'Light ▾' : 'Dark ▾';
+themeBtn.setAttribute('aria-pressed', next !== 'light');
+});
+
+
+// Search filter
+const q = document.getElementById('q');
+const clearBtn = document.getElementById('clearBtn');
+const cards = Array.from(document.querySelectorAll('.card'));
+
+
+function filter() {
+const term = q.value.trim().toLowerCase();
+cards.forEach(card => {
+const hay = card.dataset.title;
+card.classList.toggle('hidden', term && !hay.includes(term));
+});
+}
+
+
+q.addEventListener('input', filter);
+clearBtn.addEventListener('click', () => { q.value = ''; filter(); q.focus(); });
+
+
+// Copy buttons
+document.addEventListener('click', async (e) => {
+const btn = e.target.closest('button[data-copy]');
+if (!btn) return;
+try {
+await navigator.clipboard.writeText(btn.getAttribute('data-copy'));
+btn.textContent = 'Copied!';
+setTimeout(() => (btn.textContent = 'Copy Link'), 1200);
+} catch (err) {
+btn.textContent = 'Press Ctrl+C';
+setTimeout(() => (btn.textContent = 'Copy Link'), 1800);
+}
+});
+</script>
+</body>
+</html>
+
+
+
